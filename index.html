@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tarjeta de Cumpleaños</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,#ffd6e8,#fff0f6,#ffe4f1);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.start-screen{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff7eb3,#ffb6d5);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:20;
+  text-align:center;
+  padding:20px;
+}
+
+.start-card{
+  background:white;
+  padding:45px 35px;
+  border-radius:30px;
+  box-shadow:0 20px 50px rgba(0,0,0,.2);
+  max-width:420px;
+  animation:pop .8s ease;
+}
+
+@keyframes pop{
+  from{
+    transform:scale(.7);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+.start-card h1{
+  color:#ff2f86;
+  font-size:2.4rem;
+  margin-bottom:25px;
+}
+
+.start-card button,
+.close-btn{
+  border:none;
+  background:#ff2f86;
+  color:white;
+  padding:15px 35px;
+  border-radius:40px;
+  font-size:1.1rem;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 8px 18px rgba(255,47,134,.35);
+}
+
+.start-card button:hover,
+.close-btn:hover{
+  transform:scale(1.08);
+  background:#e91e73;
+}
+
+.scene{
+  display:none;
+  position:relative;
+  width:100%;
+  height:100vh;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.birthday-card{
+  position:relative;
+  width:90%;
+  max-width:540px;
+  min-height:680px;
+  background:#fff;
+  border-radius:35px;
+  box-shadow:0 25px 60px rgba(0,0,0,.22);
+  padding:30px 25px 25px;
+  text-align:center;
+  overflow:hidden;
+  z-index:5;
+  border:8px solid #ffc1dc;
+  animation:openCard .8s ease;
+}
+
+@keyframes openCard{
+  from{
+    transform:scale(.6) rotateX(45deg);
+    opacity:0;
+  }
+  to{
+    transform:scale(1) rotateX(0);
+    opacity:1;
+  }
+}
+
+.candles{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-bottom:8px;
+}
+
+.candle{
+  width:38px;
+  height:90px;
+  background:repeating-linear-gradient(
+    45deg,
+    #ff4fa3 0 10px,
+    #fff 10px 18px
+  );
+  border-radius:12px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2.2rem;
+  font-weight:bold;
+  color:#fff;
+  text-shadow:0 2px 4px rgba(0,0,0,.35);
+}
+
+.candle::before{
+  content:"";
+  position:absolute;
+  top:-26px;
+  width:18px;
+  height:30px;
+  background:orange;
+  border-radius:50%;
+  box-shadow:0 0 20px #ffb300;
+  animation:flame .8s infinite alternate;
+}
+
+@keyframes flame{
+  from{transform:scale(1) rotate(-3deg);}
+  to{transform:scale(1.15) rotate(3deg);}
+}
+
+.cake{
+  margin:0 auto 20px;
+  width:85%;
+  max-width:420px;
+}
+
+.layer{
+  height:70px;
+  margin:auto;
+  border-radius:25px 25px 15px 15px;
+  position:relative;
+  box-shadow:0 8px 0 rgba(0,0,0,.08);
+}
+
+.layer1{
+  width:65%;
+  background:#ff9ccc;
+}
+
+.layer2{
+  width:80%;
+  background:#ff69b4;
+}
+
+.layer3{
+  width:95%;
+  background:#ff3f99;
+}
+
+.layer::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:24px;
+  background:white;
+  border-radius:25px;
+  opacity:.75;
+}
+
+.message{
+  background:#fff5fa;
+  border:3px dashed #ff8fc7;
+  border-radius:25px;
+  padding:20px;
+  color:#6b123d;
+  font-size:.98rem;
+  line-height:1.55;
+  max-height:260px;
+  overflow-y:auto;
+  margin-bottom:18px;
+}
+
+.message strong{
+  color:#ff2f86;
+}
+
+.flower{
+  position:absolute;
+  top:-60px;
+  font-size:28px;
+  animation:fall linear infinite;
+  z-index:2;
+  pointer-events:none;
+}
+
+@keyframes fall{
+  0%{
+    transform:translateY(-60px) rotate(0deg);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:.2;
+  }
+}
+
+.confetti{
+  position:absolute;
+  top:-20px;
+  width:10px;
+  height:16px;
+  background:red;
+  animation:confettiFall linear forwards;
+  z-index:30;
+  pointer-events:none;
+}
+
+@keyframes confettiFall{
+  0%{
+    transform:translateY(-20px) rotate(0deg);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(110vh) rotate(720deg);
+    opacity:0;
+  }
+}
+
+@media(max-width:600px){
+  .birthday-card{
+    min-height:auto;
+    padding:25px 16px;
+  }
+
+  .start-card h1{
+    font-size:2rem;
+  }
+
+  .candle{
+    width:32px;
+    height:78px;
+    font-size:1.8rem;
+  }
+
+  .layer{
+    height:58px;
+  }
+
+  .message{
+    font-size:.9rem;
+    max-height:280px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="start-screen" id="startScreen">
+  <div class="start-card">
+    <h1>¿Estás listo pitudo? 💖</h1>
+    <button onclick="showCard()">Leer mensaje</button>
+  </div>
+</div>
+
+<div class="scene" id="scene">
+
+  <div class="birthday-card" id="birthdayCard">
+
+    <div class="candles">
+      <div class="candle">2</div>
+      <div class="candle">5</div>
+    </div>
+
+    <div class="cake">
+      <div class="layer layer1"></div>
+      <div class="layer layer2"></div>
+      <div class="layer layer3"></div>
+    </div>
+
+    <div class="message">
+      <strong>¡Feliz cumpleaños, mi amor! 💖</strong><br><br>
+      Qué alegría celebrar tus 25 años a tu lado. Quiero que recuerdes hoy y siempre lo muchísimo que te amo; cada día que pasa estoy más enamorada de ti, de tu sonrisa y de la personita increíble que eres.
+      <br><br>
+      Gracias por hacer mi vida tan bonita. Que este año venga lleno de éxitos y momentos hermosos para ti. ¡A celebrar en grande tus 25! 🎂✨
+      <br><br>
+      <strong>¡Te amo con todo mi corazón!</strong>
+    </div>
+
+    <button class="close-btn" onclick="closeCard()">Cerrar carta</button>
+
+  </div>
+
+</div>
+
+<script>
+function showCard(){
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("scene").style.display = "flex";
+
+  createFlowers();
+  createConfetti();
+}
+
+function closeCard(){
+  document.getElementById("scene").style.display = "none";
+  document.getElementById("startScreen").style.display = "flex";
+
+  document.querySelectorAll(".flower").forEach(flower => flower.remove());
+  document.querySelectorAll(".confetti").forEach(confetti => confetti.remove());
+}
+
+function createFlowers(){
+  const scene = document.getElementById("scene");
+  const flowers = ["🌸","🌺","🌷","💐","🌹"];
+
+  for(let i = 0; i < 35; i++){
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (Math.random() * 4 + 4) + "s";
+    flower.style.animationDelay = Math.random() * 4 + "s";
+    flower.style.fontSize = (Math.random() * 18 + 18) + "px";
+    scene.appendChild(flower);
+  }
+}
+
+function createConfetti(){
+  const scene = document.getElementById("scene");
+  const colors = ["#ff2f86","#ffb703","#8ecae6","#fb8500","#b5179e","#ffffff"];
+
+  for(let i = 0; i < 90; i++){
+    const confetti = document.createElement("div");
+    confetti.classList.add("confetti");
+
+    confetti.style.left = Math.random() * 100 + "vw";
+    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+    confetti.style.animationDuration = (Math.random() * 2 + 2.5) + "s";
+    confetti.style.animationDelay = Math.random() * 1.2 + "s";
+    confetti.style.width = (Math.random() * 8 + 6) + "px";
+    confetti.style.height = (Math.random() * 12 + 8) + "px";
+    confetti.style.borderRadius = Math.random() > .5 ? "50%" : "2px";
+
+    scene.appendChild(confetti);
+
+    setTimeout(() => {
+      confetti.remove();
+    }, 5000);
+  }
+}
+</script>
+
+</body>
+</html>
